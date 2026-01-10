@@ -1,0 +1,5 @@
+{
+  "name": "MindX Teaching Assistant Pro",
+  "description": "A professional tool for MindX TAs to generate detailed student progress reports using AI based on class data and student performance notes.",
+  "requestFramePermissions": []
+}
