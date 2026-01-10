@@ -3,6 +3,8 @@ export interface StudentRecord {
   id: string;
   name: string;
   notes: string;
+  isAbsent?: boolean;
+  homeworkScore?: string; // "0" to "10" or ""
 }
 
 export interface ClassInfo {

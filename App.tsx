@@ -5,7 +5,7 @@ import {
   Loader2, Sparkles, BookOpen, Layers, Award, Users, 
   Save, FolderPlus, ChevronRight, LayoutGrid, Settings2,
   GraduationCap, MessageSquare, Info, Smartphone, FileCode,
-  Zap, ClipboardList, X
+  Zap, ClipboardList, X, UserMinus, UserCheck, Star, Heart
 } from 'lucide-react';
 import { ClassInfo, StudentRecord, SavedClass, OutputFormat } from './types';
 import { generateReport } from './services/geminiService';
@@ -55,7 +55,6 @@ const App: React.FC = () => {
   const [outputFormat, setOutputFormat] = useState<OutputFormat>('zalo');
   const [autoDetected, setAutoDetected] = useState<boolean>(false);
 
-  // New state for quick import
   const [showPasteModal, setShowPasteModal] = useState<boolean>(false);
   const [pasteContent, setPasteContent] = useState<string>('');
 
@@ -67,7 +66,7 @@ const App: React.FC = () => {
   });
 
   const [students, setStudents] = useState<StudentRecord[]>([
-    { id: '1', name: '', notes: '' }
+    { id: '1', name: '', notes: '', isAbsent: false, homeworkScore: '' }
   ]);
 
   const [report, setReport] = useState<string>('');
@@ -145,7 +144,9 @@ const App: React.FC = () => {
       const newStudents = targetClass.studentNames.map((name, index) => ({
         id: `saved-${Date.now()}-${index}`,
         name,
-        notes: ''
+        notes: '',
+        isAbsent: false,
+        homeworkScore: ''
       }));
       setStudents(newStudents);
     }
@@ -184,7 +185,7 @@ const App: React.FC = () => {
   };
 
   const handleAddStudent = () => {
-    setStudents([...students, { id: Date.now().toString(), name: '', notes: '' }]);
+    setStudents([...students, { id: Date.now().toString(), name: '', notes: '', isAbsent: false, homeworkScore: '' }]);
     setTimeout(() => {
       if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -202,10 +203,11 @@ const App: React.FC = () => {
     const newStudents: StudentRecord[] = names.map((name, index) => ({
       id: `import-${Date.now()}-${index}`,
       name,
-      notes: ''
+      notes: '',
+      isAbsent: false,
+      homeworkScore: ''
     }));
 
-    // If only one empty student exists, replace it, otherwise append
     if (students.length === 1 && !students[0].name && !students[0].notes) {
       setStudents(newStudents);
     } else {
@@ -216,7 +218,7 @@ const App: React.FC = () => {
     setShowPasteModal(false);
   };
 
-  const updateStudent = (id: string, field: 'name' | 'notes', value: string) => {
+  const updateStudent = (id: string, field: keyof StudentRecord, value: any) => {
     setStudents(students.map(s => s.id === id ? { ...s, [field]: value } : s));
   };
 
@@ -295,7 +297,7 @@ const App: React.FC = () => {
         </div>
       )}
 
-      {/* Professional Header */}
+      {/* Header */}
       <header className="glass-header border-b border-slate-200/60 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -338,7 +340,7 @@ const App: React.FC = () => {
         {/* Left Column: Form Inputs */}
         <div className="lg:col-span-7 space-y-8">
           
-          {/* Class Quick Selection Card */}
+          {/* Class Management */}
           <div className="bg-white rounded-[24px] shadow-sm border border-slate-200/80 p-6">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
@@ -351,7 +353,7 @@ const App: React.FC = () => {
                 onClick={() => {
                   setSelectedSavedClassId('');
                   setClassInfo(prev => ({...prev, className: ''}));
-                  setStudents([{ id: Date.now().toString(), name: '', notes: '' }]);
+                  setStudents([{ id: Date.now().toString(), name: '', notes: '', isAbsent: false, homeworkScore: '' }]);
                 }}
                 className="text-slate-400 hover:text-slate-600 p-2 transition-colors"
                 title="Tạo lớp mới"
@@ -386,7 +388,7 @@ const App: React.FC = () => {
                   className="flex-1 bg-emerald-50 text-emerald-600 border border-emerald-100 h-[46px] rounded-xl text-sm font-bold hover:bg-emerald-100 transition-all flex items-center justify-center gap-2 group shadow-sm active:scale-95"
                 >
                   <Save className="w-4 h-4 group-hover:scale-110 transition-transform" /> 
-                  Lưu cấu trúc lớp
+                  Lưu lớp này
                 </button>
                 {selectedSavedClassId && (
                   <button
@@ -400,7 +402,7 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Curriculum Card */}
+          {/* Session Information */}
           <div className="bg-white rounded-[24px] shadow-sm border border-slate-200/80 p-8 space-y-8">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -412,7 +414,7 @@ const App: React.FC = () => {
               {autoDetected && (
                 <div className="flex items-center gap-1.5 bg-orange-50 px-3 py-1 rounded-full border border-orange-100 animate-bounce">
                   <Zap className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />
-                  <span className="text-[10px] font-bold text-orange-600 uppercase tracking-tight">Đã nhận diện môn học</span>
+                  <span className="text-[10px] font-bold text-orange-600 uppercase tracking-tight">Tự nhận diện môn</span>
                 </div>
               )}
             </div>
@@ -505,7 +507,7 @@ const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Student Feedback List Card */}
+          {/* Student Feedback List */}
           <div className="bg-white rounded-[24px] shadow-sm border border-slate-200/80 overflow-hidden">
             <div className="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -518,7 +520,6 @@ const App: React.FC = () => {
                 <button
                   onClick={() => setShowPasteModal(true)}
                   className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition-all active:scale-95"
-                  title="Dán danh sách"
                 >
                   <ClipboardList className="w-4 h-4" /> Dán danh sách
                 </button>
@@ -533,60 +534,97 @@ const App: React.FC = () => {
 
             <div className="bg-amber-50 px-8 py-3 border-b border-amber-100 flex items-center gap-2">
                <Info className="w-4 h-4 text-amber-600" />
-               <p className="text-xs font-medium text-amber-700">Gợi ý: Chỉ cần điền tên và các ghi chú nhanh, AI sẽ tự biên soạn đoạn văn mượt mà!</p>
+               <p className="text-xs font-medium text-amber-700">Mẹo: Chọn học sinh vắng mặt để bỏ qua nhận xét chi tiết cho bé đó.</p>
             </div>
             
             <div 
               ref={scrollRef}
-              className="p-8 space-y-6 max-h-[500px] overflow-y-auto custom-scrollbar"
+              className="p-8 space-y-8 max-h-[600px] overflow-y-auto custom-scrollbar"
             >
               {students.map((student, index) => (
-                <div key={student.id} className="relative p-6 bg-[#fcfdfe] rounded-2xl border border-slate-100 flex flex-col md:flex-row gap-6 hover:shadow-md hover:border-orange-100 transition-all duration-300">
-                  <div className="md:w-1/3 space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                      <span className="w-5 h-5 bg-slate-900 text-white rounded-lg flex items-center justify-center text-[10px] font-mono">{index + 1}</span>
-                      Họ và tên
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="VD: Lê Thái Sơn"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none bg-white transition-all text-sm font-bold placeholder:text-slate-300"
-                      value={student.name}
-                      onChange={(e) => updateStudent(student.id, 'name', e.target.value)}
-                    />
+                <div key={student.id} className={`relative p-6 rounded-2xl border transition-all duration-300 ${student.isAbsent ? 'bg-slate-50 border-slate-200 grayscale opacity-70' : 'bg-[#fcfdfe] border-slate-100 hover:shadow-md hover:border-orange-100'}`}>
+                  {/* Top Actions: Attendance & Remove */}
+                  <div className="flex justify-between items-center mb-6">
+                    <div className="flex items-center gap-4">
+                      <span className="w-8 h-8 bg-slate-900 text-white rounded-lg flex items-center justify-center text-xs font-mono font-bold">{index + 1}</span>
+                      <button 
+                        onClick={() => updateStudent(student.id, 'isAbsent', !student.isAbsent)}
+                        className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${student.isAbsent ? 'bg-red-100 text-red-600 border border-red-200' : 'bg-emerald-100 text-emerald-600 border border-emerald-200'}`}
+                      >
+                        {student.isAbsent ? <UserMinus className="w-3.5 h-3.5" /> : <UserCheck className="w-3.5 h-3.5" />}
+                        {student.isAbsent ? 'Vắng mặt' : 'Có mặt'}
+                      </button>
+                    </div>
+                    {students.length > 1 && (
+                      <button
+                        onClick={() => setStudents(students.filter(s => s.id !== student.id))}
+                        className="w-10 h-10 flex items-center justify-center text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                      >
+                        <Trash2 className="w-5 h-5" />
+                      </button>
+                    )}
                   </div>
-                  <div className="flex-1 space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Ghi chú diễn biến (Tùy chọn)</label>
-                    <textarea
-                      placeholder="VD: Hăng hái, nắm bài tốt..."
-                      rows={1}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none bg-white transition-all text-sm font-medium min-h-[46px] resize-none italic placeholder:text-slate-300"
-                      value={student.notes}
-                      onChange={(e) => updateStudent(student.id, 'notes', e.target.value)}
-                    />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Họ và tên</label>
+                        <input
+                          type="text"
+                          placeholder="VD: Lê Thái Sơn"
+                          className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none bg-white transition-all text-sm font-bold"
+                          value={student.name}
+                          onChange={(e) => updateStudent(student.id, 'name', e.target.value)}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1">
+                          <Star className="w-3 h-3 text-amber-500" /> Điểm BTVN
+                        </label>
+                        <div className="relative">
+                          <select
+                            disabled={student.isAbsent}
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none bg-white transition-all text-sm font-bold disabled:bg-slate-100 disabled:text-slate-400 appearance-none"
+                            value={student.homeworkScore || ""}
+                            onChange={(e) => updateStudent(student.id, 'homeworkScore', e.target.value)}
+                          >
+                            <option value="">Chưa có điểm / Chưa nộp</option>
+                            {[...Array(11)].map((_, i) => (
+                              <option key={i} value={i}>{i} điểm</option>
+                            ))}
+                          </select>
+                          <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                             <ChevronRight className="w-4 h-4 rotate-90" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 h-full">
+                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Ghi chú diễn biến</label>
+                      <textarea
+                        disabled={student.isAbsent}
+                        placeholder={student.isAbsent ? "Học sinh vắng mặt..." : "VD: Hăng hái phát biểu, tư duy logic tốt..."}
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none bg-white transition-all text-sm font-medium min-h-[110px] resize-none disabled:bg-slate-100 disabled:text-slate-400"
+                        value={student.notes}
+                        onChange={(e) => updateStudent(student.id, 'notes', e.target.value)}
+                      />
+                    </div>
                   </div>
-                  {students.length > 1 && (
-                    <button
-                      onClick={() => setStudents(students.filter(s => s.id !== student.id))}
-                      className="md:self-center w-10 h-10 flex items-center justify-center text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all"
-                    >
-                      <Trash2 className="w-5 h-5" />
-                    </button>
-                  )}
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Right Column: AI Output Preview */}
+        {/* Right Column: AI Output */}
         <div className="lg:col-span-5 lg:sticky lg:top-[104px]">
           <div className="bg-white rounded-[32px] shadow-2xl shadow-slate-200/50 border border-slate-200 overflow-hidden flex flex-col max-h-[calc(100vh-140px)]">
             <div className="bg-slate-900 px-8 pt-6 flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <FileText className="w-5 h-5 text-orange-400" />
-                  <span className="text-white font-bold text-sm uppercase tracking-wider">Báo cáo của Giảng viên</span>
+                  <span className="text-white font-bold text-sm uppercase tracking-wider">Báo cáo buổi học</span>
                 </div>
                 {report && (
                   <button
@@ -601,19 +639,18 @@ const App: React.FC = () => {
                 )}
               </div>
               
-              {/* Output Format Tabs */}
               <div className="flex bg-white/10 p-1 rounded-xl">
                 <button 
                   onClick={() => setOutputFormat('zalo')}
                   className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${outputFormat === 'zalo' ? 'bg-white text-slate-900 shadow-lg' : 'text-slate-400 hover:text-white'}`}
                 >
-                  <Smartphone className="w-3.5 h-3.5" /> Tối ưu Zalo
+                  <Smartphone className="w-3.5 h-3.5" /> Zalo
                 </button>
                 <button 
                   onClick={() => setOutputFormat('markdown')}
                   className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-bold transition-all ${outputFormat === 'markdown' ? 'bg-white text-slate-900 shadow-lg' : 'text-slate-400 hover:text-white'}`}
                 >
-                  <FileCode className="w-3.5 h-3.5" /> Markdown (Web)
+                  <FileCode className="w-3.5 h-3.5" /> Web
                 </button>
               </div>
             </div>
@@ -626,9 +663,9 @@ const App: React.FC = () => {
                     <Sparkles className="w-8 h-8 text-orange-300 absolute -top-2 -right-2 animate-pulse" />
                   </div>
                   <div className="space-y-2">
-                    <h4 className="font-bold text-slate-800 text-lg">Đang biên soạn...</h4>
+                    <h4 className="font-bold text-slate-800 text-lg">Đang viết báo cáo...</h4>
                     <p className="text-sm text-slate-400 font-medium max-w-[280px]">
-                      AI đang phân tích các tiêu chí để viết đoạn nhận xét mượt mà nhất.
+                      AI đang tổng hợp các nhận xét và điểm số của buổi học.
                     </p>
                   </div>
                 </div>
@@ -645,26 +682,42 @@ const App: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <p className="font-bold text-slate-400">Chưa có nội dung</p>
-                    <p className="text-xs text-slate-300 font-medium max-w-[200px] mx-auto">
-                      Sau khi tạo, báo cáo sẽ được tối ưu riêng cho {outputFormat === 'zalo' ? 'Zalo' : 'Web/Email'}.
+                    <p className="text-xs text-slate-300 font-medium max-w-[200px] mx-auto text-center">
+                      Điền dữ liệu điểm danh và nhận xét để AI bắt đầu soạn thảo.
                     </p>
                   </div>
                 </div>
               )}
             </div>
-            
-            {report && (
-              <div className="p-6 bg-slate-50 border-t border-slate-200">
-                <p className="text-[11px] text-center text-slate-400 font-bold uppercase tracking-widest">
-                   Gợi ý: Chỉ cần nhấn "Sao chép" và dán thẳng vào Zalo.
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </main>
 
-      {/* Mobile Floating Action */}
+      {/* Footer */}
+      <footer className="max-w-7xl mx-auto px-6 py-12 mt-8 border-t border-slate-200/60">
+        <div className="flex flex-col items-center justify-center text-center">
+          <p className="text-slate-500 text-sm font-medium flex items-center flex-wrap justify-center gap-1.5">
+            phát triển bởi 
+            <a 
+              href="https://github.com/thang1834" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-blue-600 hover:text-blue-700 font-bold underline decoration-blue-200 underline-offset-4 transition-all"
+            >
+             thangdz
+            </a> 
+            with 
+            <Heart className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" />
+          </p>
+          <div className="mt-4 flex items-center gap-4 text-slate-300">
+             <div className="h-px w-8 bg-slate-200"></div>
+             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400">MindX AI Assistant</span>
+             <div className="h-px w-8 bg-slate-200"></div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Action */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:hidden z-50 w-full px-6">
         <button
           onClick={handleGenerate}
@@ -672,7 +725,7 @@ const App: React.FC = () => {
           className="w-full bg-slate-900 text-white font-bold h-14 rounded-2xl flex items-center justify-center gap-3 shadow-2xl active:scale-95 disabled:opacity-50"
         >
           {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5 text-orange-400" />}
-          {isGenerating ? 'Đang viết...' : 'Tạo báo cáo ngay'}
+          {isGenerating ? 'Đang soạn...' : 'Tạo báo cáo ngay'}
         </button>
       </div>
     </div>
