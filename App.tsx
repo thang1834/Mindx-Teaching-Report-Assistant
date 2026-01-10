@@ -527,14 +527,14 @@ const App: React.FC = () => {
                   onClick={handleAddStudent}
                   className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold transition-all shadow-md active:scale-95"
                 >
-                  <Plus className="w-4 h-4" /> Thêm bé
+                  <Plus className="w-4 h-4" /> Thêm học viên
                 </button>
               </div>
             </div>
 
             <div className="bg-amber-50 px-8 py-3 border-b border-amber-100 flex items-center gap-2">
                <Info className="w-4 h-4 text-amber-600" />
-               <p className="text-xs font-medium text-amber-700">Mẹo: Chọn học sinh vắng mặt để bỏ qua nhận xét chi tiết cho bé đó.</p>
+               <p className="text-xs font-medium text-amber-700">Mẹo: Chọn học viên vắng mặt để bỏ qua nhận xét chi tiết cho học viên đó.</p>
             </div>
             
             <div 

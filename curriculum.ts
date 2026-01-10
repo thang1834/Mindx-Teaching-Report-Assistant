@@ -20,7 +20,7 @@ export interface Subject {
 export const MINDX_CURRICULUM: Subject[] = [
   {
     id: "web",
-    name: "Lập trình Web",
+    name: "Lập trình Web (JS)",
     levels: [
       {
         id: "basic",
@@ -284,7 +284,7 @@ export const MINDX_CURRICULUM: Subject[] = [
   },
   {
     id: "scratch",
-    name: "Lập trình Scratch",
+    name: "Lập trình Scratch (S)",
     levels: [
       { id: "basic", name: "Cơ bản (SCB)", sessions: Array.from({ length: 14 }, (_, i) => ({ number: i+1, title: `Buổi ${i+1}`, content: `Làm quen Scratch cơ bản buổi ${i+1}` })) },
       { id: "advance", name: "Nâng cao (SCA)", sessions: Array.from({ length: 14 }, (_, i) => ({ number: i+1, title: `Buổi ${i+1}`, content: `Phát triển Game phức tạp buổi ${i+1}` })) },
