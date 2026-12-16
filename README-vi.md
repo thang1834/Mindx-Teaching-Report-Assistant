@@ -1,3 +1,5 @@
+[English](README.md) | **Tiếng Việt**
+
 # 🎓 MindX Report - AI Teaching Support
 
 **MindX Report** là một công cụ hỗ trợ giảng viên và trợ giảng (TA) tại MindX tự động hóa quy trình viết báo cáo nhận xét học viên sau mỗi buổi học. Sử dụng sức mạnh của **Google Gemini AI**, ứng dụng giúp tạo ra các báo cáo chuyên nghiệp, đầy đủ tiêu chí và được tối ưu hóa riêng biệt cho nền tảng Zalo hoặc Web/Markdown.

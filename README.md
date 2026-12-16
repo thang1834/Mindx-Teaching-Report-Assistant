@@ -1,3 +1,5 @@
+**English** | [Tiếng Việt](README-vi.md)
+
 # MindX Teaching Report Assistant
 
 An AI tool that helps MindX teachers and mentors turn short per-student notes into professional end-of-lesson reports in seconds — formatted for **Zalo** group chats or the web, using **Google Gemini**.
