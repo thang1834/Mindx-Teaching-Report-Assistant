@@ -52,4 +52,5 @@ npm run preview  # preview the build
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+
+MITNC-1.0 (source-available, not OSI-approved; earlier releases keep old license) - see LICENSE.
